@@ -1,0 +1,263 @@
+[
+  {
+    "id": "demo_001",
+    "name": "BondAI",
+    "website": "https://bondai-tech.example.com",
+    "founded_year": 2021,
+    "hq_location": "Germany",
+    "funding_stage": "Series A",
+    "total_raised_eur": 4200000,
+    "burn_rate_eur": 180000,
+    "last_funding_date": "2023-09",
+    "arr_range": "€100K–1M",
+    "employees": 28,
+    "reference_clients": true,
+    "reference_client_count": 3,
+    "lead_investors": "Preprocess Ventures, Munich Founders Fund",
+    "tesa_business_unit": "Automotive",
+    "innovation_type": "Process Innovation",
+    "urgency": "High — within 6 months",
+    "business_impact_eur": 1200000,
+    "problem_statement": "Nexvia's EV battery pack assembly line requires real-time optimization of adhesive application parameters. Current process relies on manual inspection and periodic offline quality checks, leading to 4-6% rework rate and 2-day quality feedback loops.",
+    "description": "BondAI develops an AI-driven adhesive process optimization platform that uses computer vision and machine learning to monitor and optimize adhesive application in real-time. Their system integrates with existing manufacturing equipment via standard OPC-UA interfaces and has been deployed at two Tier-1 automotive suppliers in Bavaria. The platform reduces adhesive waste by 18% and brings quality feedback from 48 hours to under 2 minutes. Founded by Dr. Elena Müller (10 years BMW manufacturing R&D) and Kai Hoffmann (ML engineer, former Siemens AI). Currently deployed at ZF Friedrichshafen and Brose Group.",
+    "scores": {
+      "qualifying": {
+        "legal_entity": true,
+        "location": "green",
+        "funding": "green",
+        "reference_clients": true,
+        "problem_solution_fit": "green"
+      },
+      "team": {
+        "score": 4,
+        "source": "from startup description",
+        "confidence": "high",
+        "reasoning": "Dr. Müller brings 10 years of BMW manufacturing R&D directly relevant to Nexvia's automotive process challenges, supported by a strong ML co-founder."
+      },
+      "traction": {
+        "score": 4,
+        "source": "from startup description",
+        "confidence": "high",
+        "reasoning": "Two named Tier-1 automotive deployments (ZF Friedrichshafen, Brose) provide credible market validation in the exact segment Nexvia targets."
+      },
+      "technology": {
+        "score": 5,
+        "source": "from startup description",
+        "confidence": "high",
+        "reasoning": "OPC-UA integration ensures compatibility with Nexvia's existing manufacturing infrastructure, and real-time feedback capability directly addresses the identified pain point."
+      },
+      "desirability": {
+        "score": 4,
+        "source": "from startup description + Nexvia profile",
+        "confidence": "high",
+        "reasoning": "The 18% waste reduction and 2-minute quality feedback loop directly solve Nexvia's stated problem of 4-6% rework rate and 48-hour feedback cycles."
+      },
+      "feasibility": {
+        "score": 4,
+        "source": "from startup description",
+        "confidence": "high",
+        "reasoning": "Standard OPC-UA integration removes major technical barriers, though Nexvia's specific adhesive process parameters will require pilot calibration."
+      },
+      "viability": {
+        "score": 4,
+        "source": "from startup description + funding data",
+        "confidence": "high",
+        "reasoning": "Series A funding of €4.2M with a €180K burn rate provides approximately 23 months of runway, sufficient for a 4-6 month pilot and subsequent scaling."
+      },
+      "compatibility": {
+        "score": 4,
+        "source": "from Nexvia profile",
+        "confidence": "medium",
+        "reasoning": "BondAI's process optimization focus complements rather than competes with Nexvia's adhesive product business, creating a clear non-competing partnership dynamic."
+      },
+      "capability": {
+        "score": 4,
+        "source": "from startup description",
+        "confidence": "high",
+        "reasoning": "28-person team with proven automotive deployments demonstrates adequate capacity to support a concurrent Nexvia pilot without operational strain."
+      },
+      "contextuality": {
+        "score": 4,
+        "source": "from Nexvia profile + startup description",
+        "confidence": "medium",
+        "reasoning": "German HQ minimizes GDPR risk; OPC-UA data stays on-premise, though Nexvia's IT security team must validate data sovereignty for production line integration."
+      }
+    },
+    "overall_score": 76,
+    "recommendation": "Proceed to Pilot"
+  },
+  {
+    "id": "demo_002",
+    "name": "CircuLink",
+    "website": "https://circulink.example.com",
+    "founded_year": 2022,
+    "hq_location": "Netherlands",
+    "funding_stage": "Seed",
+    "total_raised_eur": 800000,
+    "burn_rate_eur": 65000,
+    "last_funding_date": "2023-03",
+    "arr_range": "Pre-revenue",
+    "employees": 9,
+    "reference_clients": false,
+    "reference_client_count": 0,
+    "lead_investors": "Climate-KIC, Green Founders",
+    "tesa_business_unit": "Sustainability",
+    "innovation_type": "Business Model Innovation",
+    "urgency": "Exploratory",
+    "business_impact_eur": 3000000,
+    "problem_statement": "Nexvia is seeking sustainable bio-based raw material suppliers for adhesive production. Current supplier landscape is fragmented and lacks verified sustainability credentials. A marketplace or platform connecting certified bio-material producers with adhesive manufacturers could reduce sourcing time and improve ESG reporting.",
+    "description": "CircuLink is building a B2B marketplace connecting manufacturers with certified circular economy material suppliers. The platform uses blockchain to verify sustainability credentials of bio-based raw materials. Founded in 2022 by two supply chain consultants. Currently in beta with 12 registered suppliers. No paying customers. Raised €800K from climate tech investors. Platform is web-based and in MVP stage. No direct integration capabilities yet.",
+    "scores": {
+      "qualifying": {
+        "legal_entity": true,
+        "location": "amber",
+        "funding": "red",
+        "reference_clients": false,
+        "problem_solution_fit": "amber"
+      },
+      "team": {
+        "score": 2,
+        "source": "from startup description",
+        "confidence": "medium",
+        "reasoning": "Two supply chain consultants lack deep technical expertise in adhesive chemistry or enterprise software, raising execution risk for Nexvia's specific requirements."
+      },
+      "traction": {
+        "score": 1,
+        "source": "from startup description",
+        "confidence": "high",
+        "reasoning": "Pre-revenue status with only 12 registered suppliers and no paying customers provides insufficient market validation for corporate pilot commitment."
+      },
+      "technology": {
+        "score": 2,
+        "source": "from startup description",
+        "confidence": "high",
+        "reasoning": "MVP stage with no integration capabilities means significant development work is required before a pilot, placing this below Nexvia's minimum TRL threshold of 6."
+      },
+      "desirability": {
+        "score": 3,
+        "source": "from Nexvia profile + startup description",
+        "confidence": "medium",
+        "reasoning": "The bio-material sourcing problem is real for Nexvia's sustainability goals, but CircuLink's current offering is too early-stage to deliver the specific supplier verification Nexvia needs."
+      },
+      "feasibility": {
+        "score": 2,
+        "source": "from startup description",
+        "confidence": "high",
+        "reasoning": "No integration capabilities and MVP-stage technology means a pilot would require 6+ months of development before any operational testing, exceeding Nexvia's pilot timeline."
+      },
+      "viability": {
+        "score": 2,
+        "source": "from funding data",
+        "confidence": "high",
+        "reasoning": "€800K raised with €65K monthly burn provides approximately 12 months of runway — insufficient runway for a pilot that could lead to adoption within that window."
+      },
+      "compatibility": {
+        "score": 3,
+        "source": "from Nexvia profile",
+        "confidence": "low",
+        "reasoning": "Interest alignment appears reasonable as both parties benefit from sustainable material sourcing, but the business model is still unproven and long-term viability is unclear."
+      },
+      "capability": {
+        "score": 2,
+        "source": "from startup description",
+        "confidence": "high",
+        "reasoning": "9-person team is too small to support a corporate pilot while simultaneously developing the platform from MVP to pilot-ready state."
+      },
+      "contextuality": {
+        "score": 3,
+        "source": "from startup description + Nexvia profile",
+        "confidence": "medium",
+        "reasoning": "Blockchain-based verification may face EU regulatory scrutiny; Netherlands HQ is acceptable for GDPR, but cross-border supply chain compliance requires legal review."
+      }
+    },
+    "overall_score": 48,
+    "recommendation": "Decline"
+  },
+  {
+    "id": "demo_003",
+    "name": "SealSense",
+    "website": "https://sealsense-iot.example.com",
+    "founded_year": 2020,
+    "hq_location": "Germany",
+    "funding_stage": "Series A",
+    "total_raised_eur": 3100000,
+    "burn_rate_eur": 145000,
+    "last_funding_date": "2023-06",
+    "arr_range": "€100K–1M",
+    "employees": 22,
+    "reference_clients": true,
+    "reference_client_count": 2,
+    "lead_investors": "DeepTech Ventures, Dortmund Startup Fund",
+    "tesa_business_unit": "Industrial",
+    "innovation_type": "Process Innovation",
+    "urgency": "Medium — within 12 months",
+    "business_impact_eur": 800000,
+    "problem_statement": "Nexvia's industrial tape manufacturing quality control relies on batch sampling. Defective adhesive bonds are caught at end of line, creating significant rework costs. Real-time IoT monitoring of bond integrity during the production process could reduce defect escape rate.",
+    "description": "SealSense produces IoT sensor systems that monitor adhesive bond quality in real-time during manufacturing. Sensors are embedded near application heads and transmit bond thickness, temperature, and pressure data to a cloud dashboard. Two deployments in German automotive parts manufacturing. Data is transmitted to AWS Cloud servers with standard encryption. System provides real-time alerts and historical trending. Series A funded in 2023. Team of 22 including 6 hardware engineers and 4 data scientists.",
+    "scores": {
+      "qualifying": {
+        "legal_entity": true,
+        "location": "green",
+        "funding": "green",
+        "reference_clients": true,
+        "problem_solution_fit": "green"
+      },
+      "team": {
+        "score": 4,
+        "source": "from startup description",
+        "confidence": "high",
+        "reasoning": "6 hardware engineers and 4 data scientists provide a well-balanced team for the technical complexity of IoT sensor development and data analytics."
+      },
+      "traction": {
+        "score": 3,
+        "source": "from startup description",
+        "confidence": "high",
+        "reasoning": "Two automotive deployments confirm market validation, but the customer base is narrow and does not yet include industrial tape manufacturing — Nexvia's specific context."
+      },
+      "technology": {
+        "score": 4,
+        "source": "from startup description",
+        "confidence": "high",
+        "reasoning": "Real-time bond monitoring capability directly addresses Nexvia's batch sampling problem, though cloud data transmission to AWS raises IT security review requirements."
+      },
+      "desirability": {
+        "score": 4,
+        "source": "from startup description + Nexvia profile",
+        "confidence": "high",
+        "reasoning": "Real-time defect detection during adhesive application directly solves Nexvia's rework cost problem and aligns with their Industry 4.0 digitalization priority."
+      },
+      "feasibility": {
+        "score": 3,
+        "source": "from startup description + Nexvia profile",
+        "confidence": "medium",
+        "reasoning": "Hardware integration with Nexvia's existing production lines is technically feasible but will require physical installation downtime and compatibility testing with specific tape application equipment."
+      },
+      "viability": {
+        "score": 4,
+        "source": "from funding data",
+        "confidence": "high",
+        "reasoning": "Series A with €3.1M raised and €145K burn provides approximately 21 months of runway, comfortably covering a 4-6 month pilot and early adoption phase."
+      },
+      "compatibility": {
+        "score": 3,
+        "source": "from Nexvia profile",
+        "confidence": "medium",
+        "reasoning": "SealSense's manufacturing monitoring focus complements Nexvia's operations, but long-term interest alignment depends on whether SealSense expands into competing adhesive analytics services."
+      },
+      "capability": {
+        "score": 3,
+        "source": "from startup description",
+        "confidence": "high",
+        "reasoning": "22-person team can support a pilot, but simultaneous management of two existing deployments may limit dedicated bandwidth for Nexvia's specific requirements."
+      },
+      "contextuality": {
+        "score": 2,
+        "source": "from startup description + Nexvia profile",
+        "confidence": "high",
+        "reasoning": "AWS Cloud data transmission is a significant flag: Nexvia's production line data likely qualifies as sensitive manufacturing IP, and data sovereignty requirements must be resolved before pilot approval."
+      }
+    },
+    "overall_score": 62,
+    "recommendation": "Further Evaluation"
+  }
+]

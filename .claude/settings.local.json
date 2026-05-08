@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(python --version)",
+      "PowerShell(pip --version)",
+      "Bash(python -m py_compile app.py)",
+      "Bash(python -m py_compile components/scoring.py components/ai_agent.py components/charts.py components/pdf_export.py components/sanctity.py components/session.py components/web_scraper.py)",
+      "Bash(python -c ' *)",
+      "Bash(start cmd *)",
+      "Bash(python -m py_compile components/ai_agent.py)",
+      "Bash(python -m py_compile app.py components/ai_agent.py)",
+      "Bash(python -m py_compile app.py components/pdf_export.py components/ai_agent.py)",
+      "Bash(python -m py_compile app.py components/pdf_export.py)",
+      "Bash(python -m py_compile components/session.py)",
+      "Bash(python -c \"import ast; src=open\\('app.py'\\).read\\(\\); print\\('info_tip refs:', src.count\\('info_tip'\\)\\); print\\('popover refs:', src.count\\('st.popover'\\)\\)\")",
+      "Bash(python -m py_compile components/charts.py)",
+      "Bash(python -m py_compile components/pdf_export.py)",
+      "Bash(python -m py_compile components/sanctity.py)",
+      "Bash(python -m py_compile components/scoring.py)",
+      "Bash(python -c \"import json; f=open\\('f:/OneDrive - NIT Northern Institute of Technology Management gGmbH/tesa internship plan/dashboard_venture_client/venture_client_dashboard/data/tesa_profile.json', encoding='utf-8-sig'\\); data=f.read\\(\\); print\\(repr\\(data[:50]\\)\\); f.close\\(\\)\")",
+      "Bash(python -c \"import json; f=open\\('data/tesa_profile.json', encoding='utf-8-sig'\\); d=json.load\\(f\\); print\\('company:', d['company']\\); f.close\\(\\)\")",
+      "Bash(python -c \"import json; f=open\\('data/demo_startups.json', encoding='utf-8-sig'\\); d=json.load\\(f\\); print\\('demo count:', len\\(d\\), '| first:', d[0]['name']\\); f.close\\(\\)\")"
+    ]
+  }
+}

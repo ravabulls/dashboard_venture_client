@@ -1,0 +1,77 @@
+{
+  "company": "Nexvia SE",
+  "parent": "Beiersdorf AG",
+  "hq": "Norderstedt, Hamburg, Germany",
+  "employees": 5100,
+  "revenue_eur_bn": 1.7,
+  "core_business": "Adhesive tape solutions and self-adhesive system solutions for industry and consumers",
+  "strategic_priorities": {
+    "automotive": [
+      "EV battery pack bonding and sealing",
+      "Thermal interface management in battery modules",
+      "Lightweight structural bonding for body-in-white",
+      "Wire harness fixation and protection",
+      "Surface protection during manufacturing"
+    ],
+    "electronics": [
+      "Display module assembly and bonding",
+      "EMI shielding and grounding solutions",
+      "Miniaturization bonding for compact devices",
+      "Semiconductor wafer processing tapes",
+      "Thermal management in consumer electronics"
+    ],
+    "consumer_home": [
+      "Easy-removal and damage-free mounting solutions",
+      "Sustainable and bio-based adhesive products",
+      "High-performance double-sided tapes for DIY",
+      "Weather-resistant outdoor bonding solutions"
+    ],
+    "medical": [
+      "Skin-friendly breathable medical tapes",
+      "Wearable device attachment solutions",
+      "Wound care and dressing fixation",
+      "High-adhesion tapes for medical device assembly"
+    ],
+    "industrial": [
+      "High-performance specialty tapes for demanding environments",
+      "Process masking solutions for painting and coating",
+      "Splicing and packaging automation tapes",
+      "Pipe and cable bundling solutions"
+    ],
+    "sustainability": [
+      "Bio-based and renewable raw material adhesives",
+      "Recyclable and solvent-free adhesive systems",
+      "Carbon footprint reduction across product lifecycle",
+      "Circular economy material recovery solutions"
+    ],
+    "digitalization": [
+      "Industry 4.0 integration in adhesive manufacturing",
+      "Digital quality control and inspection systems",
+      "Smart dispensing and application robotics",
+      "AI-driven process optimization in production"
+    ]
+  },
+  "venture_client_focus": {
+    "preferred_innovation_types": [
+      "Process Innovation",
+      "Product Innovation"
+    ],
+    "preferred_startup_stage": [
+      "Series A",
+      "Series B"
+    ],
+    "min_trl_for_pilot": 6,
+    "pilot_duration_months": "4-6",
+    "typical_pilot_budget_eur": "50000-200000",
+    "no_go_criteria": [
+      "Pre-revenue with no reference clients",
+      "TRL below 5 (technology not demonstrated outside lab)",
+      "Single-founder team with no domain expertise",
+      "Active IP disputes or unclear ownership",
+      "GDPR or export control issues unresolved",
+      "Competing with Nexvia core product lines",
+      "Requires equity investment as condition of pilot"
+    ]
+  },
+  "venture_client_scoring_framework": "Gutmann, Greiss & Hüttenhein (2024), Venture Clienting, Kogan Page. Chapter 7: Process — Assess phase. Figure 7.7: Six-dimension assessment framework. Figure 7.8: Questions per dimension."
+}
