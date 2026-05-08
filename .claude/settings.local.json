@@ -19,7 +19,10 @@
       "Bash(python -m py_compile components/scoring.py)",
       "Bash(python -c \"import json; f=open\\('f:/OneDrive - NIT Northern Institute of Technology Management gGmbH/tesa internship plan/dashboard_venture_client/venture_client_dashboard/data/tesa_profile.json', encoding='utf-8-sig'\\); data=f.read\\(\\); print\\(repr\\(data[:50]\\)\\); f.close\\(\\)\")",
       "Bash(python -c \"import json; f=open\\('data/tesa_profile.json', encoding='utf-8-sig'\\); d=json.load\\(f\\); print\\('company:', d['company']\\); f.close\\(\\)\")",
-      "Bash(python -c \"import json; f=open\\('data/demo_startups.json', encoding='utf-8-sig'\\); d=json.load\\(f\\); print\\('demo count:', len\\(d\\), '| first:', d[0]['name']\\); f.close\\(\\)\")"
+      "Bash(python -c \"import json; f=open\\('data/demo_startups.json', encoding='utf-8-sig'\\); d=json.load\\(f\\); print\\('demo count:', len\\(d\\), '| first:', d[0]['name']\\); f.close\\(\\)\")",
+      "Bash(python -m py_compile \"f:\\\\OneDrive - NIT Northern Institute of Technology Management gGmbH\\\\tesa internship plan\\\\dashboard_venture_client\\\\venture_client_dashboard\\\\app.py\")",
+      "Bash(python -m py_compile \"f:\\\\OneDrive - NIT Northern Institute of Technology Management gGmbH\\\\tesa internship plan\\\\dashboard_venture_client\\\\venture_client_dashboard\\\\components\\\\ai_agent.py\")",
+      "Bash(python -m py_compile \"f:\\\\OneDrive - NIT Northern Institute of Technology Management gGmbH\\\\tesa internship plan\\\\dashboard_venture_client\\\\venture_client_dashboard\\\\components\\\\pdf_export.py\")"
     ]
   }
 }

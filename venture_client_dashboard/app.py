@@ -24,7 +24,7 @@ from components import charts, pdf_export
 
 @st.cache_data
 def load_tesa_profile():
-    path = os.path.join("data", "tesa_profile.json")
+    path = os.path.join(os.path.dirname(__file__), "data", "tesa_profile.json")
     with open(path, encoding="utf-8-sig") as f:
         return json.load(f)
 
