@@ -282,6 +282,25 @@ with st.sidebar:
     else:
         st.caption(f"Compact: {max_tokens} tokens gives concise reasoning at lower cost.")
 
+    with st.expander("🔒 Data & Privacy (GDPR)"):
+        st.markdown("""
+**What is sent to the AI provider when you evaluate a startup:**
+- Startup name, website URL, founding year, HQ location, funding data
+- The description and financial information you entered
+- Your problem statement and business unit context
+- A summary of the corporate strategic profile
+- Scraped website text and news headlines (publicly available data)
+
+**What is NOT sent:**
+- Your API key (used only for authentication — not logged or stored)
+- Any data after this browser session ends — no server-side storage
+
+**Provider API policies — data is not used for AI training:**
+[Anthropic](https://www.anthropic.com/privacy) · [OpenAI](https://openai.com/policies/api-data-usage-policies) · [Google](https://ai.google.dev/gemini-api/terms) · [Mistral](https://mistral.ai/terms/)
+
+**Best practice:** Do not enter employee names, personal contact details, or classified internal data beyond what is necessary for evaluating the startup.
+        """)
+
     st.divider()
 
     st.markdown('<div class="section-header">📋 Problem Context</div>', unsafe_allow_html=True)
@@ -379,6 +398,16 @@ with st.sidebar:
     st.divider()
 
     st.markdown('<div class="section-header">⚡ Actions</div>', unsafe_allow_html=True)
+    privacy_confirmed = st.checkbox(
+        "I confirm no personal data is included",
+        value=st.session_state.get("privacy_confirmed", False),
+        help=(
+            "Confirm that the description and problem statement do not contain personal data "
+            "(employee names, personal contacts, internal project codes) beyond what is needed "
+            "for startup evaluation. Required before AI evaluation runs."
+        )
+    )
+    st.session_state.privacy_confirmed = privacy_confirmed
     evaluate_btn = st.button("🤖 Evaluate with AI", type="primary",
                              use_container_width=True,
                              disabled=not st.session_state.api_key)
@@ -403,6 +432,8 @@ with st.sidebar:
             st.error("Problem statement too short (minimum 50 characters).")
         elif not description or len(description.split()) < 30:
             st.error("Description too short (minimum 30 words).")
+        elif not st.session_state.get("privacy_confirmed", False):
+            st.error("Please tick the data privacy confirmation above the Evaluate button before running AI evaluation.")
         else:
             with st.spinner("Running sanity checks..."):
                 objective_data = {
@@ -497,6 +528,7 @@ with st.sidebar:
                     "overall_score": overall_result["overall"],
                     "recommendation": overall_result["recommendation"],
                     "data_sources": context.get("sources_used", []),
+                    "vc_stage": "Assessment",
                     "is_demo": False
                 }
                 # Auto-remove demo startups the first time a real startup is evaluated
@@ -524,13 +556,23 @@ with st.sidebar:
 
 
 # ═══════════════════════════════════════════════════════════════════════════
-# MAIN PANEL — 3 TABS
+# MAIN PANEL — 4 TABS
 # ═══════════════════════════════════════════════════════════════════════════
 pipeline = st.session_state.pipeline
-tab1, tab2, tab3 = st.tabs([
+VC_STAGES = ["Discovery", "Assessment", "Buy", "Pilot", "Adoption"]
+VC_STAGE_DESC = {
+    "Discovery":  "Identifying and sourcing relevant startups for this problem",
+    "Assessment": "Evaluating startup fit — qualifying check, AI scoring, recommendation",
+    "Buy":        "Formal procurement, legal review, and pilot contract sign-off",
+    "Pilot":      "Running the time-boxed proof-of-concept (typically 4–6 months)",
+    "Adoption":   "Scaling the validated solution to full production deployment",
+}
+
+tab1, tab2, tab3, tab4 = st.tabs([
     "📊  Evaluate Startup",
     "🗂  Evaluation Pipeline",
-    "📈  Unit KPIs"
+    "📈  Unit KPIs",
+    "📖  VC Process",
 ])
 
 
@@ -635,6 +677,49 @@ with tab1:
                 f'{rec}</span></div>',
                 unsafe_allow_html=True
             )
+
+        st.divider()
+
+        # ── VC STAGE TRACKER ─────────────────────────────────────────────
+        cur_stage = sel.get("vc_stage", "Assessment")
+        stage_idx_cur = VC_STAGES.index(cur_stage) if cur_stage in VC_STAGES else 1
+        stcol_bar, stcol_sel = st.columns([3, 1])
+        with stcol_bar:
+            cells = ""
+            for i, stage in enumerate(VC_STAGES):
+                if i < stage_idx_cur:
+                    bg, fg, fw, mk = "#1A4731", "#2ECC71", "600", "✓ "
+                elif i == stage_idx_cur:
+                    bg, fg, fw, mk = "#1A3A5C", "#5BA3D9", "700", "● "
+                else:
+                    bg, fg, fw, mk = "#1C2333", "#4A5568", "400", ""
+                bl = "6px 0 0 6px" if i == 0 else "0"
+                br = "0 6px 6px 0" if i == len(VC_STAGES) - 1 else "0"
+                sep = "" if i == len(VC_STAGES) - 1 else "border-right:1px solid #0F1117;"
+                cells += (
+                    f'<div style="flex:1;text-align:center;padding:8px 4px;'
+                    f'background:{bg};border-radius:{bl} {br};{sep}'
+                    f'color:{fg};font-size:11px;font-weight:{fw};">'
+                    f'{mk}{stage}</div>'
+                )
+            st.markdown(
+                '<div style="display:flex;border-radius:6px;overflow:hidden;'
+                'border:1px solid #2C3E50;margin-bottom:4px;">'
+                + cells + '</div>',
+                unsafe_allow_html=True
+            )
+            st.caption(f"**{cur_stage}** — {VC_STAGE_DESC.get(cur_stage, '')}")
+        with stcol_sel:
+            new_stage = st.selectbox(
+                "Move to stage", VC_STAGES,
+                index=stage_idx_cur,
+                key=f"vc_stage_{selected_name}",
+            )
+            if new_stage != cur_stage:
+                for ps in st.session_state.pipeline:
+                    if ps["name"] == selected_name:
+                        ps["vc_stage"] = new_stage
+                st.rerun()
 
         st.divider()
 
@@ -1109,6 +1194,7 @@ with tab2:
                 "Overall": f"{s.get('overall_score', 0):.0f}/100",
                 "Stage": s.get("funding_stage", ""),
                 "HQ": s.get("hq_location", ""),
+                "VC Stage": s.get("vc_stage", "Assessment"),
                 "Desir.": ai.get("desirability", {}).get("score", "-"),
                 "Feasib.": ai.get("feasibility", {}).get("score", "-"),
                 "Viab.": ai.get("viability", {}).get("score", "-"),
@@ -1205,6 +1291,166 @@ with tab3:
 **Industry benchmark:** A conversion rate of **20–30%** from evaluation to pilot is considered healthy.
 BSH Startup Kitchen reports approximately **40% adoption rate** from pilots to full-scale deployment.
         """)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# TAB 4: VC PROCESS
+# ─────────────────────────────────────────────────────────────────────────────
+with tab4:
+    st.markdown("## The 5-Stage Venture Client Process")
+    st.markdown(
+        "Venture Clienting is a structured methodology for corporations to engage startups "
+        "as paying customers — accessing innovation faster than traditional corporate R&D or "
+        "venture capital approaches. The process follows five sequential stages: "
+        "**Discovery → Assessment → Buy → Pilot → Adoption**."
+    )
+    st.markdown(
+        '<p class="framework-cite">📚 Based on: Gutmann, Greiss &amp; Hüttenhein (2024). '
+        '<em>Venture Clienting</em>. Kogan Page.</p>',
+        unsafe_allow_html=True
+    )
+    st.divider()
+
+    # Visual overview row
+    STAGE_HEX = ["#3498DB", "#2ECC71", "#F39C12", "#9B59B6", "#1ABC9C"]
+    STAGE_ICONS = ["🔍", "📊", "📝", "🚀", "🌱"]
+    ov_cells = ""
+    for i, (stage, color, icon) in enumerate(zip(VC_STAGES, STAGE_HEX, STAGE_ICONS)):
+        arrow = (
+            '<div style="flex:0;align-self:center;color:#4A5568;font-size:18px;'
+            'padding:0 4px;">→</div>'
+        ) if i < len(VC_STAGES) - 1 else ""
+        ov_cells += (
+            f'<div style="flex:1;text-align:center;">'
+            f'<div style="background:{color};border-radius:50%;width:44px;height:44px;'
+            f'display:flex;align-items:center;justify-content:center;font-size:20px;'
+            f'margin:0 auto 6px auto;">{icon}</div>'
+            f'<div style="font-size:12px;font-weight:700;color:{color};">{stage}</div>'
+            f'<div style="font-size:10px;color:#7F8C8D;margin-top:2px;">Stage 0{i+1}</div>'
+            f'</div>' + arrow
+        )
+    st.markdown(
+        f'<div style="display:flex;align-items:flex-start;gap:0;padding:20px 16px;'
+        f'background:#1C2333;border-radius:10px;margin:0 0 20px 0;">{ov_cells}</div>',
+        unsafe_allow_html=True
+    )
+
+    # Stage detail cards
+    STAGE_DETAIL = [
+        {
+            "num": "01", "name": "Discovery", "icon": "🔍", "color": "#3498DB",
+            "description": "Identify and source startups relevant to a specific corporate problem.",
+            "activities": [
+                "Define the problem clearly with the internal business unit",
+                "Map the startup ecosystem: accelerators, databases, events, referrals",
+                "Screen inbound referrals and outbound scouting results",
+                "Build a longlist of 10–20 relevant candidates",
+            ],
+            "dashboard_role": (
+                "Scouting happens before a startup enters this tool. The problem statement "
+                "you define in the sidebar is the primary output of a well-run Discovery phase."
+            ),
+        },
+        {
+            "num": "02", "name": "Assessment", "icon": "📊", "color": "#2ECC71",
+            "description": (
+                "Evaluate each startup's readiness using a structured framework — "
+                "qualifying checklist, 3Ts matchmaking, and six-dimension selection scoring."
+            ),
+            "activities": [
+                "Run the 5-point qualifying checklist (legal entity, location, funding, reference clients, fit)",
+                "Score Team, Traction, and Technology (3Ts) via the AI committee",
+                "Score six strategic dimensions: Desirability, Feasibility, Viability, Compatibility, Capability, Contextuality",
+                "Generate a weighted composite score (0–100) and a recommendation",
+                "Produce a PDF evaluation report for the venture board",
+            ],
+            "dashboard_role": (
+                "This is the core use case of this dashboard. The Evaluate Startup tab "
+                "covers Assessment end-to-end — from data entry through AI scoring to PDF export."
+            ),
+        },
+        {
+            "num": "03", "name": "Buy", "icon": "📝", "color": "#F39C12",
+            "description": "Execute formal procurement and sign a pilot agreement with the chosen startup.",
+            "activities": [
+                "Legal and compliance review: IP ownership, liability, data clauses",
+                "GDPR and data processing agreement where applicable",
+                "Define pilot scope, budget, success KPIs, and timeline in writing",
+                "Issue purchase order and onboard startup into internal procurement systems",
+            ],
+            "dashboard_role": (
+                "The qualifying checklist data (legal entity, HQ location, GDPR zone) and "
+                "the AI scoring PDF report directly support the procurement team's due diligence."
+            ),
+        },
+        {
+            "num": "04", "name": "Pilot", "icon": "🚀", "color": "#9B59B6",
+            "description": "Run a time-boxed proof-of-concept (typically 4–6 months) with defined success criteria.",
+            "activities": [
+                "Assign an internal champion responsible for the pilot outcome",
+                "Integrate the startup's solution into a controlled production environment",
+                "Track KPIs defined in the pilot agreement at regular checkpoints",
+                "Conduct mid-pilot review and final go/no-go decision meeting",
+            ],
+            "dashboard_role": (
+                "Mark startups as 'Pilot' in the stage tracker (Evaluate Startup tab) to track "
+                "which startups are in active pilots. The evaluation PDF serves as the pilot kickoff brief."
+            ),
+        },
+        {
+            "num": "05", "name": "Adoption", "icon": "🌱", "color": "#1ABC9C",
+            "description": "Scale the validated solution from pilot to full production deployment.",
+            "activities": [
+                "Review pilot KPI results against defined success criteria",
+                "Build internal business case for full-scale rollout",
+                "Negotiate commercial and licensing terms for scale-up",
+                "Consider strategic partnership or minority equity stake if applicable",
+            ],
+            "dashboard_role": (
+                "Mark startups as 'Adoption' in the stage tracker. The Pipeline KPI tab shows "
+                "your conversion funnel across all five stages — active pipeline health at a glance."
+            ),
+        },
+    ]
+
+    for detail in STAGE_DETAIL:
+        expanded = detail["name"] == "Assessment"
+        with st.expander(
+            f"{detail['icon']}  Stage {detail['num']} — **{detail['name']}**",
+            expanded=expanded
+        ):
+            dc1, dc2 = st.columns([2, 1])
+            with dc1:
+                st.markdown(f"**{detail['description']}**")
+                st.markdown("**Key activities:**")
+                for act in detail["activities"]:
+                    st.markdown(f"- {act}")
+            with dc2:
+                st.markdown(
+                    f'<div style="background:#1C2333;border-radius:8px;padding:12px 14px;'
+                    f'border-left:4px solid {detail["color"]};">'
+                    f'<p style="color:{detail["color"]};font-size:12px;font-weight:700;'
+                    f'text-transform:uppercase;letter-spacing:1px;margin:0 0 8px 0;">'
+                    f'Dashboard Role</p>'
+                    f'<p style="color:#BDC3C7;font-size:13px;line-height:1.6;margin:0;">'
+                    f'{detail["dashboard_role"]}</p>'
+                    f'</div>',
+                    unsafe_allow_html=True
+                )
+
+    st.divider()
+    st.markdown("### Where this dashboard fits in the process")
+    st.markdown("""
+| Stage | This tool's role | Coverage |
+|---|---|---|
+| Discovery | Define the problem statement (sidebar input) | Partial |
+| **Assessment** | **Full evaluation: qualifying + AI scoring + PDF report** | **Full** |
+| Buy | Qualifying data + evaluation PDF support procurement | Partial |
+| Pilot | Stage tracking in the pipeline view | Minimal |
+| Adoption | Pipeline KPI funnel tracking | Minimal |
+
+*This tool is purpose-built for Assessment — the most analytically intensive stage of the Venture Client process.*
+    """)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
